@@ -1,0 +1,24 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détection d'Émotion Audio</title>
+</head>
+<body>
+    <h1>🎤 Détection d'Émotion à partir d’un fichier .wav</h1>
+    
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".wav" required>
+        <button type="submit">Prédire l'Émotion</button>
+    </form>
+
+    {% if prediction %}
+        <h2>💡 Émotion détectée : {{ prediction }}</h2>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;">❌ {{ error }}</p>
+    {% endif %}
+</body>
+</html>
